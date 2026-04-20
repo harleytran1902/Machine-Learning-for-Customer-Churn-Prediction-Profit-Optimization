@@ -3,22 +3,19 @@
 
 
 ## 1. Project Overview
-- This project builds a machine learning model to detect fraudulent credit card transactions and optimize business profit.
-- Instead of focusing only on prediction accuracy, the analysis incorporates a profit-based evaluation framework, comparing the machine learning model against the bank’s existing rule-based system.
-- The model identifies high-risk transactions and supports operational decisions (e.g., suspending accounts), resulting in a significant improvement in financial performance.
-
-### 🛠 Tools & Technologies
-- Python  
-- DataRobot  
-- Machine Learning (Gradient Boosting)  
-- Feature Engineering  
-- SMOTE (Imbalanced Data Handling)  
-- Excel (Profit curve analysis)
+- Banks lose millions annually due to delayed fraud detection and inefficient rule-based systems.
+- This project develops a profit-optimised fraud detection model that improves early detection while maximising financial return.
+- Instead of focusing solely on prediction accuracy, the model integrates a profit-based decision framework to support operational actions such as transaction blocking or account suspension.
   
 ---
 ## 2. Business Context
-- A bank aims to improve its fraud detection system. The current approach relies on rule-based account status classification, which may fail to detect fraud early and reduce financial losses.
-- The objective is to develop a predictive model that enhances fraud detection while maximizing profit by balancing fraud prevention and operational costs.
+- A bank aims to improve its fraud detection system, which currently relies on rule-based classification.
+- While simple to implement, this approach struggles to detect fraud early and often leads to missed cases or inefficient interventions.
+
+- The objective is to build a predictive system that:
+  - Detects fraud earlier
+  - Minimises financial loss
+  - Balances fraud prevention with operational costs (e.g., false positives)
 
 ---
 
@@ -40,9 +37,11 @@
 - Handled missing values and first-time transactions  
 
 #### Modeling
-- Model: Light Gradient Boosted Trees (DataRobot)  
-- Class imbalance handling: SMOTE  
-- Model selection via cross-validation and leaderboard ranking  
+- Model: Gradient Boosted Trees (via DataRobot)
+- Class imbalance: SMOTE
+- Removed data leakage (e.g., account_status)
+- Log transformation for skewed variables
+- Model selection via cross-validation and leaderboard ranking
 
 #### Evaluation Approach
 - Profit-based evaluation instead of accuracy  
@@ -52,10 +51,9 @@
 ---
 
 ## 4. Key Results
-- ML model significantly outperformed baseline rule-based system  
-- Profit increased from **~$334K → ~$570K (test set)**  
-- Estimated annual profit: **~$1.43M**  
-- Improved fraud detection while controlling false positives  
+- Increased profit by **~70%** vs existing system on test data
+- Identified optimal decision threshold that balances fraud detection and operational cost
+- Demonstrated scalable approach with estimated **~$1.43M** annual impact
 
 ---
 
@@ -65,5 +63,21 @@
 - Geographic distance and purchase frequency are strong fraud indicators  
 - Profit-based evaluation provides more realistic business value than accuracy metrics  
 
-## 6. Conclusion
-This project focuses on applying machine learning in a real-world business setting, emphasizing financial impact and decision-making rather than purely technical performance.
+## 6. Key Contribution
+- Reframed fraud detection from an accuracy-driven problem → profit-driven decision system
+- Demonstrated that threshold optimisation (0.1) significantly improves financial outcomes
+- Highlighted limitations of traditional rule-based systems in dynamic environments
+
+## 7. Business Recommendations
+- Implement ML-based fraud detection with threshold = 0.1 in production
+- Transition from rule-based to hybrid system (ML + rules) during deployment phase
+- Monitor false positives to balance customer experience vs fraud risk
+- Continuously retrain model using new transaction data to maintain performance
+
+## 8. Tools & Technologies
+- Python  
+- DataRobot  
+- Machine Learning (Gradient Boosting)  
+- Feature Engineering  
+- SMOTE (Imbalanced Data Handling)  
+- Excel (Profit curve analysis)
